@@ -1,0 +1,13 @@
+# service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlops-service
+spec:
+  selector:
+    app: mlops-app
+  ports:
+    - protocol: TCP
+      port: 80 # Puerto de acceso externo
+      targetPort: 80 # Puerto del contenedor
+  type: LoadBalancer # Crea un balanceador de carga para exponer el servicio (puede variar según el entorno)
